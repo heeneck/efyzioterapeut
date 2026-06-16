@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ochrana osobních údajů — eFYZiOTERAPEUT</title>
+<meta name="description" content="Zásady ochrany osobních údajů a cookies eFYZiOTERAPEUT s.r.o.">
+<link rel="icon" type="image/png" href="assets/efyziologo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:       #006E89;
+  --teal-mid:   #0D8EA7;
+  --teal-light: #00ACCD;
+  --teal-pale:  #ddf0f5;
+  --teal-bg:    #005f78;
+  --dark:       #111;
+  --muted:      #737373;
+  --warm-off:   #f6f4ef;
+  --warm-mid:   #e6e1d8;
+  --white:      #fff;
+  --radius:     6px;
+  --max:        760px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  color: var(--dark);
+  background: var(--warm-off);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--teal-pale); color: var(--teal); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--warm-mid);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  transition: box-shadow .3s;
+}
+
+nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.07); }
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 48px;
+}
+
+.nav-logo { text-decoration:none; display:flex; align-items:center; flex-shrink:0; }
+.nav-logo img { height:44px; width:auto; display:block; }
+.nav-logo:hover { opacity:.8; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dark);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-links a:hover { color: var(--teal); }
+
+.nav-dropdown { position: relative; }
+
+.nav-dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-dropdown > a::after {
+  content: '∨';
+  font-size: 10px;
+  opacity: .45;
+  transition: transform .2s;
+}
+
+.nav-dropdown:hover > a::after { transform: rotate(180deg); }
+
+.dropdown-menu {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background: var(--white);
+  border: 1px solid var(--warm-mid);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0,0,0,.1);
+  min-width: 230px;
+  overflow: hidden;
+  transition: opacity .2s, transform .2s;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 13px 20px;
+  font-size: 13.5px;
+  color: var(--dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--warm-mid);
+  transition: background .15s, color .15s;
+}
+
+.dropdown-menu a:last-child { border-bottom: none; }
+.dropdown-menu a:hover { background: var(--warm-off); color: var(--teal); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.nav-flags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-flags a {
+  font-size: 22px;
+  text-decoration: none;
+  opacity: .5;
+  transition: opacity .2s;
+  line-height: 1;
+}
+
+.nav-flags a.active { opacity: 1; }
+.nav-flags a:hover { opacity: .85; }
+
+.btn-nav {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--white);
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  transition: background .2s, transform .2s;
+}
+
+.btn-nav:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  background: var(--teal-bg);
+  padding: 120px 48px 56px;
+}
+
+.page-header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.page-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.page-updated {
+  font-size: 13px;
+  color: rgba(255,255,255,.4);
+}
+
+/* ─── CONTENT ─── */
+.content-wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 64px 48px 100px;
+}
+
+/* ─── SECTION BLOCKS ─── */
+.doc-section {
+  margin-bottom: 56px;
+  scroll-margin-top: 88px;
+}
+
+.doc-section:last-child { margin-bottom: 0; }
+
+.doc-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--warm-mid);
+}
+
+.doc-p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.doc-p:last-child { margin-bottom: 0; }
+
+.doc-p a { color: var(--teal); text-decoration: none; }
+.doc-p a:hover { text-decoration: underline; }
+
+.doc-h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-top: 28px;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+.doc-list {
+  margin: 0 0 14px 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doc-list li {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  padding-left: 18px;
+  position: relative;
+}
+
+.doc-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 11px;
+  top: 4px;
+}
+
+/* ─── COOKIES TABLE ─── */
+.cookie-table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--warm-mid);
+}
+
+.cookie-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--white);
+}
+
+.cookie-table th {
+  background: var(--warm-off);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--warm-mid);
+}
+
+.cookie-table td {
+  padding: 11px 14px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--warm-mid);
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+.cookie-table tr:last-child td { border-bottom: none; }
+.cookie-table td:first-child { font-weight: 500; color: var(--dark); font-family: monospace; font-size: 13px; }
+
+/* ─── FOOTER ─── */
+footer { background: var(--teal); padding: 28px 48px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+footer p { font-size: 13px; color: rgba(255,255,255,.75); }
+footer a { color: rgba(255,255,255,.9); text-decoration: none; transition: opacity .2s; }
+footer a:hover { opacity: .75; text-decoration: underline; }
+.footer-links { display: flex; align-items: center; gap: 16px; font-size: 13px; color: rgba(255,255,255,.75); }
+.footer-sep { color: rgba(255,255,255,.3); }
+
+/* ─── HAMBURGER ─── */
+.nav-hamburger {
+  display: none;
+  background: none;
+  border: 1px solid var(--warm-mid);
+  border-radius: var(--radius);
+  width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--dark);
+  flex-shrink: 0;
+  padding: 0;
+  transition: border-color .2s, color .2s;
+}
+.nav-hamburger:hover, .nav-hamburger.is-open { border-color: var(--teal); color: var(--teal); }
+.nav-dropdown.js-open .dropdown-menu { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-inner { grid-template-columns: 1fr auto; gap: 12px; padding: 0 20px; }
+  .nav-hamburger { display: flex; }
+  .btn-nav { display: none; }
+  .nav-links.is-open {
+    display: flex;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: rgba(255,255,255,.98);
+    border-bottom: 1px solid var(--warm-mid);
+    box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    flex-direction: column;
+    gap: 0; padding: 0;
+    z-index: 99;
+    list-style: none;
+  }
+  .nav-links.is-open > li > a {
+    padding: 15px 28px;
+    display: block;
+    font-size: 15px;
+    border-bottom: 1px solid var(--warm-mid);
+  }
+  .nav-links.is-open > li:last-child > a { border-bottom: none; }
+  .nav-dropdown.js-open .dropdown-menu {
+    position: static;
+    opacity: 1;
+    pointer-events: all;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    background: var(--warm-off);
+    border-top: 1px solid var(--warm-mid);
+    min-width: auto;
+  }
+  .nav-links.is-open .dropdown-menu a { padding-left: 44px; font-size: 13.5px; }
+  .page-header { padding: 104px 20px 44px; }
+  .content-wrap { padding: 40px 20px 64px; }
+  .footer-inner { flex-wrap: wrap; gap: 12px; }
+  footer { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="assets/efyziologo.png" alt="eFyzio" height="44" style="width:auto;display:block;"></a>
+    <ul class="nav-links">
+      <li><a href="o-nas.html">O nás</a></li>
+      <li class="nav-dropdown">
+        <a href="#">Služby</a>
+        <div class="dropdown-menu">
+          <a href="sluzby-fyzioterapie.html">Fyzioterapie</a>
+          <a href="sluzby-prevence.html">Prevence</a>
+          <a href="sluzby-sport.html">Sportovní fyzioterapie</a>
+        </div>
+      </li>
+      <li><a href="skupinove-lekce.html">Skupinové lekce</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-flags">
+        <a href="#" class="active" title="Čeština">🇨🇿</a>
+        <a href="#" title="English">🇬🇧</a>
+      </div>
+      <a href="kontakt.html" class="btn-nav">Objednat se</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <span class="page-eyebrow">Právní dokumenty</span>
+    <h1 class="page-title">Ochrana osobních údajů</h1>
+    <p class="page-updated">Platné od 1. ledna 2026</p>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div style="background: var(--warm-off);">
+<div class="content-wrap">
+
+  <div class="doc-section" id="spravce">
+    <h2 class="doc-section-title">Správce osobních údajů</h2>
+    <p class="doc-p">Správcem osobních údajů je <strong>eFYZiOTERAPEUT s.r.o.</strong><br>
+    E-mail: <a href="mailto:info@e-fyzioterapeut.cz">info@e-fyzioterapeut.cz</a> · Telefon: <a href="tel:+420732860551">+420 732 860 551</a><br>
+    Další kontaktní údaje jsou uvedeny na stránce <a href="kontakt.html">Kontakt</a>.</p>
+    <p class="doc-p">Tento dokument popisuje, jaké osobní údaje shromažďujeme, za jakým účelem je zpracováváme a jaká práva máte v souladu s nařízením EU 2016/679 (GDPR) a zákonem č. 110/2019 Sb., o zpracování osobních údajů.</p>
+  </div>
+
+  <div class="doc-section" id="jake-udaje">
+    <h2 class="doc-section-title">Jaké údaje zpracováváme</h2>
+
+    <h3 class="doc-h3">Kontaktní a objednávkové údaje</h3>
+    <p class="doc-p">Při rezervaci termínu nebo zaslání dotazu zpracováváme:</p>
+    <ul class="doc-list">
+      <li>Jméno a příjmení</li>
+      <li>E-mailová adresa</li>
+      <li>Telefonní číslo</li>
+      <li>Obsah zprávy nebo popis obtíží</li>
+      <li>Preferovaný termín návštěvy</li>
+    </ul>
+
+    <h3 class="doc-h3">Zdravotní dokumentace</h3>
+    <p class="doc-p">V rámci fyzioterapeutické péče a skupinových lekcí (fyzio jóga, eF Klub) vedeme zdravotní záznamy nezbytné pro diagnostiku a vedení terapie. Jedná se o citlivé osobní údaje ve smyslu čl. 9 GDPR, zpracovávané za účelem poskytování zdravotní péče. Nejsme smluvním poskytovatelem žádné zdravotní pojišťovny — vaše zdravotní záznamy zdravotním pojišťovnám neposkytujeme ani nesdílíme s jinými poskytovateli zdravotní péče, pokud k tomu nedáte výslovný souhlas nebo to nevyžaduje zákon.</p>
+
+    <h3 class="doc-h3">Technické údaje webu</h3>
+    <p class="doc-p">Při návštěvě webu může být automaticky zaznamenána IP adresa, typ prohlížeče a navštívené stránky za účelem zajištění technické funkčnosti. Web načítá písma ze služby Google Fonts (Google Ireland Ltd.), přičemž vaše IP adresa může být předána serverům Google. Google Fonts využíváme výhradně pro správné zobrazení webu; žádná jiná analytická ani reklamní data Google neshromažďujeme.</p>
+  </div>
+
+  <div class="doc-section" id="ucel">
+    <h2 class="doc-section-title">Účel zpracování a právní základ</h2>
+
+    <h3 class="doc-h3">Plnění smlouvy (čl. 6 odst. 1 písm. b) a čl. 9 odst. 2 písm. h) GDPR)</h3>
+    <p class="doc-p">Kontaktní údaje a zdravotní záznamy zpracováváme za účelem plnění smlouvy o poskytování fyzioterapeutické péče a skupinových lekcí — pro objednání, vedení terapie, komunikaci s vámi a vedení povinné zdravotnické dokumentace.</p>
+
+    <h3 class="doc-h3">Souhlas (čl. 6 odst. 1 písm. a) a čl. 9 odst. 2 písm. a) GDPR)</h3>
+    <p class="doc-p">Kde zpracování vychází z vašeho souhlasu, máte právo jej kdykoli odvolat — bez vlivu na zákonnost zpracování provedeného před odvoláním. Souhlas odvolejte písemně na e-mailu <a href="mailto:info@e-fyzioterapeut.cz">info@e-fyzioterapeut.cz</a>.</p>
+
+    <h3 class="doc-h3">Oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR)</h3>
+    <p class="doc-p">Základní technická data o provozu webu zpracováváme na základě oprávněného zájmu za účelem zajištění jeho funkčnosti. Máte právo vznést námitku.</p>
+
+    <h3 class="doc-h3">Zpracovatelé a příjemci údajů</h3>
+    <p class="doc-p">Vaše osobní údaje neprodáváme ani neposkytujeme třetím stranám za účelem marketingu. Jako technický zpracovatel působí Google Ireland Ltd. (Google Fonts — načítání písem). Se všemi zpracovateli máme uzavřeny smlouvy o zpracování osobních údajů. Jiné třetí strany přijímají vaše údaje pouze tehdy, pokud to vyžaduje zákon.</p>
+
+    <h3 class="doc-h3">Předávání údajů mimo EU/EHP</h3>
+    <p class="doc-p">Vaše osobní údaje (kontaktní, objednávkové, zdravotní záznamy) nepředáváme mimo Evropský hospodářský prostor. Přenos IP adresy v rámci Google Fonts probíhá na základě standardních smluvních doložek schválených Evropskou komisí.</p>
+
+    <h3 class="doc-h3">Automatizované rozhodování</h3>
+    <p class="doc-p">Neprovádíme žádné automatizované rozhodování ani profilování ve smyslu čl. 22 GDPR.</p>
+
+    <h3 class="doc-h3">Doba uchování</h3>
+    <ul class="doc-list">
+      <li>Zdravotní dokumentace: 10 let od poslední návštěvy (zákonná povinnost)</li>
+      <li>Kontaktní a komunikační záznamy: 3 roky od posledního kontaktu</li>
+      <li>Účetní doklady: 10 let (zákonná povinnost)</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="prava">
+    <h2 class="doc-section-title">Vaše práva</h2>
+    <p class="doc-p">V souvislosti se zpracováním osobních údajů máte tato práva — uplatněte je písemně e-mailem na <a href="mailto:info@e-fyzioterapeut.cz">info@e-fyzioterapeut.cz</a> nebo na kontaktních údajích uvedených na stránce <a href="kontakt.html">Kontakt</a>:</p>
+    <ul class="doc-list">
+      <li><strong>Právo na přístup</strong> — zjistit, jaké údaje o vás zpracováváme, a získat jejich kopii.</li>
+      <li><strong>Právo na opravu</strong> — požádat o opravu nepřesných nebo neúplných údajů.</li>
+      <li><strong>Právo na výmaz</strong> — za určitých podmínek požádat o smazání vašich údajů.</li>
+      <li><strong>Právo na omezení zpracování</strong> — požádat o omezení zpracování vašich údajů.</li>
+      <li><strong>Právo na přenositelnost</strong> — získat své údaje ve strojově čitelném formátu.</li>
+      <li><strong>Právo vznést námitku</strong> — namítat zpracování založené na oprávněném zájmu.</li>
+      <li><strong>Právo odvolat souhlas</strong> — kdykoli odvolat souhlas se zpracováním, aniž by tím byla dotčena zákonnost předchozího zpracování.</li>
+    </ul>
+    <p class="doc-p">Máte také právo podat stížnost u <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů (ÚOOÚ)</a>, Pplk. Sochora 27, 170 00 Praha 7.</p>
+  </div>
+
+  <div class="doc-section" id="cookies">
+    <h2 class="doc-section-title">Lokální úložiště (Local Storage)</h2>
+    <p class="doc-p">Tento web nepoužívá sledovací ani analytické cookies třetích stran. K zapamatování vašich preferencí používáme výhradně lokální úložiště prohlížeče (localStorage) — jde o technicky nezbytnou funkci, která nevyžaduje váš souhlas.</p>
+
+    <h3 class="doc-h3">Uložené hodnoty</h3>
+    <div class="cookie-table-wrap">
+      <table class="cookie-table">
+        <thead>
+          <tr>
+            <th>Klíč</th>
+            <th>Účel</th>
+            <th>Platnost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>efyzio_lang</td>
+            <td>Uložení zvoleného jazyka webu (čeština / angličtina)</td>
+            <td>Do vymazání dat prohlížeče</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="doc-h3">Správa lokálního úložiště</h3>
+    <p class="doc-p">Obsah lokálního úložiště můžete kdykoli vymazat v nastavení svého prohlížeče (Nástroje pro vývojáře → Application → Local Storage, nebo přes Nastavení → Soukromí → Vymazat data webu). Vymazání neovlivní žádné vaše osobní ani zdravotní údaje.</p>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 eFYZiOTERAPEUT s.r.o.</p>
+    <div class="footer-links">
+      <a href="ochrana-udaju.html">Ochrana osobních údajů</a>
+      <span class="footer-sep">·</span>
+      <span style="color:rgba(255,255,255,.75);">Made by <a href="#">Tukast</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+(function(){
+  var hbtn = document.getElementById('nav-hamburger');
+  var nmenu = document.querySelector('.nav-links');
+  if(!hbtn || !nmenu) return;
+  hbtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = nmenu.classList.toggle('is-open');
+    hbtn.classList.toggle('is-open', open);
+    hbtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('nav')){
+      nmenu.classList.remove('is-open');
+      hbtn.classList.remove('is-open');
+      hbtn.setAttribute('aria-expanded','false');
+    }
+  });
+})();
+
+document.querySelectorAll('.nav-dropdown > a').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    var dropdown = this.closest('.nav-dropdown');
+    var isOpen = dropdown.classList.contains('js-open');
+    document.querySelectorAll('.nav-dropdown').forEach(function(d) { d.classList.remove('js-open'); });
+    if (!isOpen) dropdown.classList.add('js-open');
+  });
+});
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.nav-dropdown')) {
+    document.querySelectorAll('.nav-dropdown').forEach(function(d) { d.classList.remove('js-open'); });
+  }
+});
+
+(function(){
+  var LANG_KEY = 'efyzio_lang';
+  var current = localStorage.getItem(LANG_KEY) || 'cs';
+  function applyLang(lang){
+    current = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    document.querySelectorAll('.nav-flags a').forEach(function(a, i){
+      a.classList.toggle('active', i === (lang === 'cs' ? 0 : 1));
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var flags = document.querySelectorAll('.nav-flags a');
+    if(flags[0]) flags[0].addEventListener('click', function(e){ e.preventDefault(); applyLang('cs'); });
+    if(flags[1]) flags[1].addEventListener('click', function(e){ e.preventDefault(); applyLang('en'); });
+    applyLang(current);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O nás — eFYZiOTERAPEUT</title>
+<meta name="description" content="Vysoce specializovaná fyzioterapeutická praxe v Praze. Fyzioterapie, rehabilitace, prevence a sportovní fyzioterapie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:       #006E89;
+  --teal-mid:   #0D8EA7;
+  --teal-light: #00ACCD;
+  --teal-pale:  #ddf0f5;
+  --teal-bg:    #005f78;
+  --dark:       #111;
+  --muted:      #737373;
+  --warm-off:   #f6f4ef;
+  --warm-mid:   #e6e1d8;
+  --white:      #fff;
+  --radius:     6px;
+  --max:        1200px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  color: var(--dark);
+  background: var(--warm-off);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--teal-pale); color: var(--teal); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--warm-mid);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  transition: box-shadow .3s;
+}
+
+nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.07); }
+
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 48px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 48px;
+}
+
+.nav-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark);
+  text-decoration: none;
+  border: 1px solid var(--warm-mid);
+  padding: 7px 14px;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: border-color .2s, color .2s;
+}
+
+.nav-logo:hover { border-color: var(--teal); color: var(--teal); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dark);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--teal); }
+
+.nav-dropdown { position: relative; }
+
+.nav-dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-dropdown > a::after {
+  content: '∨';
+  font-size: 10px;
+  opacity: .45;
+  transition: transform .2s;
+}
+
+.nav-dropdown:hover > a::after { transform: rotate(180deg); }
+
+.dropdown-menu {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background: var(--white);
+  border: 1px solid var(--warm-mid);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0,0,0,.1);
+  min-width: 230px;
+  overflow: hidden;
+  transition: opacity .2s, transform .2s;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 13px 20px;
+  font-size: 13.5px;
+  color: var(--dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--warm-mid);
+  transition: background .15s, color .15s;
+}
+
+.dropdown-menu a:last-child { border-bottom: none; }
+.dropdown-menu a:hover { background: var(--warm-off); color: var(--teal); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.nav-flags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-flags a {
+  font-size: 22px;
+  text-decoration: none;
+  opacity: .5;
+  transition: opacity .2s;
+  line-height: 1;
+}
+
+.nav-flags a.active { opacity: 1; }
+.nav-flags a:hover { opacity: .85; }
+
+.btn-nav {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--white);
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  transition: background .2s, transform .2s;
+}
+
+.btn-nav:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+/* ─── PAGE HERO ─── */
+.page-hero {
+  margin-top: 68px;
+  background: var(--warm-off);
+  padding: 80px 48px 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 100%;
+}
+
+.page-hero-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+}
+
+.page-hero {
+  display: block;
+  padding: 80px 48px 72px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(64px, 7vw, 100px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+  margin-top: 8px;
+}
+
+.page-hero h1 em {
+  font-style: italic;
+  color: var(--dark);
+}
+
+.page-hero-intro {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 480px;
+  align-self: center;
+}
+
+/* ─── BIO ─── */
+.bio {
+  background: var(--white);
+  padding: 80px 48px;
+}
+
+.bio-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.bio-text { display: flex; flex-direction: column; gap: 0; }
+
+.bio-photo {
+  aspect-ratio: 4/5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--warm-mid);
+  position: relative;
+}
+
+.img-placeholder {
+  width: 100%; height: 100%;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,.3);
+  background: #ddd8cf;
+}
+
+.bio-role {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.bio-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 28px;
+  letter-spacing: -0.01em;
+}
+
+.bio-body {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--teal);
+  text-decoration: none;
+  margin-top: 12px;
+  transition: gap .2s;
+}
+
+.arrow-link:hover { gap: 14px; }
+
+/* ─── BENTO ─── */
+.bento {
+  background: var(--warm-off);
+  padding: 80px 48px;
+}
+
+.bento-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.bento-header {
+  margin-bottom: 36px;
+}
+
+.bento-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 3.5vw, 50px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+  margin-top: 4px;
+}
+
+.bento-title em { font-style: italic; color: var(--teal); }
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+
+.bento-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 36px 40px;
+  border: 1px solid rgba(0,0,0,.05);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.bento-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.07); }
+
+.b-large  { grid-column: span 7; }
+.b-medium { grid-column: span 5; }
+.b-small  { grid-column: span 4; }
+
+.bento-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  border: 1px solid rgba(0,110,137,.22);
+  border-radius: 3px;
+  padding: 3px 9px;
+  margin-bottom: 20px;
+}
+
+.bento-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dark);
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+.bento-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bento-list li {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  padding-left: 18px;
+  position: relative;
+}
+
+.bento-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 11px;
+  top: 3px;
+}
+
+/* ─── LOCATIONS ─── */
+.locations {
+  background: var(--white);
+  padding: 80px 48px;
+}
+
+.locations-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.loc-photo {
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--warm-mid);
+  position: relative;
+}
+
+.img-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,.3);
+  background: #ddd8cf;
+}
+
+.loc-content { display: flex; flex-direction: column; gap: 28px; }
+
+.loc-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.loc-item {
+  padding: 20px;
+  border: 1px solid var(--warm-mid);
+  border-left: 3px solid var(--teal);
+  background: var(--warm-off);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.loc-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.loc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.loc-addr {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.loc-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  opacity: .7;
+  margin-top: 4px;
+}
+
+.loc-display {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+  margin-top: 4px;
+}
+
+.loc-display em { font-style: italic; color: var(--teal); }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  background: var(--teal);
+  padding: 80px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.cta-band-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.cta-band-text h2 em { font-style: italic; color: rgba(255,255,255,.7); }
+
+.cta-band-text p {
+  font-size: 15px;
+  color: rgba(255,255,255,.65);
+  margin-top: 8px;
+}
+
+.btn-white {
+  display: inline-block;
+  background: var(--white);
+  color: var(--teal);
+  padding: 14px 30px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity .2s, transform .2s;
+}
+
+.btn-white:hover { opacity: .92; transform: translateY(-1px); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--warm-mid);
+  padding: 28px 48px;
+}
+
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+footer p { font-size: 13px; color: var(--muted); }
+footer a { color: var(--teal); text-decoration: none; transition: color .2s; }
+footer a:hover { color: var(--teal-mid); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .nav-inner { padding: 0 28px; gap: 28px; }
+  .b-large { grid-column: span 7; }
+  .b-medium { grid-column: span 5; }
+  .b-small { grid-column: span 4; }
+  .page-hero { padding: 72px 28px 60px; }
+  .bio, .bento, .locations { padding-left: 28px; padding-right: 28px; }
+  .cta-band, footer { padding-left: 28px; padding-right: 28px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-inner { grid-template-columns: auto auto; }
+  .nav-flags { display: none; }
+  .page-hero-inner { grid-template-columns: 1fr; gap: 28px; }
+  .bio-inner { grid-template-columns: 1fr; gap: 40px; }
+  .bio-photo { aspect-ratio: 4/3; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .b-large, .b-medium, .b-small { grid-column: span 1; }
+  .locations-inner { grid-template-columns: 1fr; gap: 40px; }
+  .loc-pair { grid-template-columns: 1fr; }
+  .cta-band { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">eFYZiOTERAPEUT</a>
+    <ul class="nav-links">
+      <li><a href="o-nas.html" class="active">O nás</a></li>
+      <li class="nav-dropdown">
+        <a href="#">Služby</a>
+        <div class="dropdown-menu">
+          <a href="sluzby-fyzioterapie.html">Fyzioterapie</a>
+          <a href="sluzby-prevence.html">Prevence</a>
+          <a href="sluzby-sport.html">Sportovní fyzioterapie</a>
+        </div>
+      </li>
+      <li><a href="skupinove-lekce.html">Skupinové lekce</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-flags">
+        <a href="#" class="active" title="Čeština">🇨🇿</a>
+        <a href="#" title="English">🇬🇧</a>
+      </div>
+      <a href="kontakt.html" class="btn-nav">Objednat se</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── PAGE HERO ─── -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <span class="section-label">O nás</span>
+      <h1>eFYZIO</h1>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BIO ─── -->
+<section class="bio">
+  <div class="bio-inner">
+    <div class="bio-text">
+      <span class="bio-role">Specializovaná klinika · Praha</span>
+      <h2 class="bio-name">eFYZIO</h2>
+      <p class="bio-body">Využíváme dlouholetých zkušeností v oblasti fyzioterapie k optimalizaci vašeho zdraví a výkonnosti. Naším cílem je podpořit uzdravení a umožnit návrat k oblíbené pohybové nebo sportovní aktivitě. Pohyb nás baví — a chceme vám dát to, co si zasloužíte.</p>
+      <p class="bio-body">Prvky specializovaných fyzioterapeutických konceptů a metod využíváme také ke zlepšení kondice nebo jako doplnění sportovního tréninku. V oblasti fyzioterapie, tělovýchovy a sportu se neustále rozvíjíme, účastníme se vzdělávacích akcí a odborných setkání. Spolupracujeme s fyzioterapeuty z jiných regionů a pracovišť.</p>
+      <a class="arrow-link" href="kontakt.html">Objednat se →</a>
+    </div>
+    <div class="bio-photo">
+      <div class="img-placeholder">Foto — terapeut / tým</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BENTO ─── -->
+<section class="bento">
+  <div class="bento-inner">
+    <div class="bento-header">
+      <span class="section-label">Proč eFYZiO</span>
+      <h2 class="bento-title">Naše <em>hodnoty</em></h2>
+    </div>
+
+    <div class="bento-grid">
+
+      <!-- ROW 1: Velké karty s nejvíce textem -->
+      <!-- Odbornost — 7 cols, tmavá (nejvíc textu) -->
+      <div class="bento-card b-large">
+        <span class="bento-tag">Odbornost</span>
+        <div class="bento-card-title">Více než 20 let zkušeností</div>
+        <ul class="bento-list">
+          <li>Více než 20 let praktických zkušeností — FN Motol, Fakultní Thomayerova nemocnice, Nemocnice Jablonec nad Nisou, ambulantní fyzioterapie</li>
+          <li>Dlouholeté členství v České společnosti tělovýchovného lékařství</li>
+          <li>Fyzioterapie ve sportu — Sokol Kampa (skoky na trampolíně), FK Viktoria Žižkov (žáci), Bohemians Praha 1905 (žáci)</li>
+        </ul>
+      </div>
+
+      <!-- Dostupnost — 5 cols (hodně textu) -->
+      <div class="bento-card b-medium">
+        <span class="bento-tag">Dostupnost</span>
+        <div class="bento-card-title">Termín během několika dnů</div>
+        <ul class="bento-list">
+          <li>V případě akutních obtíží se snažíme nabídnout termín návštěvy během několika dnů</li>
+          <li>Možnost konzultace k urychlení rehabilitace poúrazových nebo pooperačních stavů před zahájením fyzioterapie</li>
+          <li>Pracoviště na Praze 9 a Praze 10 — autem i MHD</li>
+        </ul>
+      </div>
+
+      <!-- ROW 2: Menší karty s méně textem -->
+      <!-- Osobní přístup — 4 cols -->
+      <div class="bento-card b-small">
+        <span class="bento-tag">Osobní přístup</span>
+        <div class="bento-card-title">Služby jdou ruku v ruce s cíli klientů</div>
+        <ul class="bento-list">
+          <li>Nasloucháme a vytváříme individuální plán</li>
+          <li>Podporujeme dosažení cíle každého klienta</li>
+        </ul>
+      </div>
+
+      <!-- Spolupráce — 4 cols -->
+      <div class="bento-card b-small">
+        <span class="bento-tag">Spolupráce</span>
+        <div class="bento-card-title">Síť odborníků</div>
+        <ul class="bento-list">
+          <li>Spolupracujeme s fyzioterapeuty z jiných regionů</li>
+          <li>Spolupracujeme s lékaři specialisty — stomatologie, neurologie</li>
+        </ul>
+      </div>
+
+      <!-- Pohyb nás baví — 4 cols, teal pale -->
+      <div class="bento-card b-small">
+        <span class="bento-tag">Pohyb nás baví</span>
+        <div class="bento-card-title">Předáme vám, co potřebujete</div>
+        <ul class="bento-list">
+          <li>Baví nás co děláme a snažíme se předat vám co potřebujete</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOCATIONS ─── -->
+<section class="locations">
+  <div class="locations-inner">
+    <div class="loc-photo">
+      <div class="img-placeholder">Foto — ordinace / studio</div>
+    </div>
+    <div class="loc-content">
+      <div>
+        <span class="section-label">Kde nás najdete</span>
+        <div class="loc-display">Naše <em>ordinace</em></div>
+      </div>
+      <div class="loc-pair">
+        <div class="loc-item">
+          <span class="loc-tag">Fyzioterapie · ordinace</span>
+          <div class="loc-name">Chmelová</div>
+          <div class="loc-addr">Chmelová 2920/6<br>Praha 10 — Zahradní Město</div>
+        </div>
+        <div class="loc-item">
+          <span class="loc-tag">Skupinové lekce · fyzio jóga</span>
+          <div class="loc-name">eF Klub</div>
+          <div class="loc-addr">Čerpadlová 1034/2b<br>Praha 9 — Vysočany</div>
+          <div class="loc-note">Vchod ze zadního ochozu, za zásilkovými boxy</div>
+        </div>
+      </div>
+      <a class="arrow-link" href="kontakt.html">Kontakt &amp; mapy →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BAND ─── -->
+<div class="cta-band">
+  <div class="cta-band-text">
+    <h2>Pojďme začít <em>společně</em></h2>
+    <p>Úvodní konzultace — online nebo osobně v Praze.</p>
+  </div>
+  <a class="btn-white" href="kontakt.html">Objednat se</a>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 eFYZiOTERAPEUT s.r.o.</p>
+    <p>Made by <a href="#">TukaStudio</a></p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sport – eFYZiOTERAPEUT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --teal:#006E89;--teal-mid:#0D8EA7;--teal-light:#00ACCD;--teal-pale:#ddf0f5;
+  --dark:#111;--warm-off:#f6f4ef;--warm-mid:#e6e1d8;--muted:#737373;--white:#fff;
+  --nav-h:64px;--serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 52px)}
+body{font-family:var(--sans);color:var(--dark);background:var(--white);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,110,137,.08);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 1px 32px rgba(0,0,0,.07)}
+.nav-logo img{height:34px;display:block}
+.nav-links{display:flex;gap:2.5rem;list-style:none;position:absolute;left:50%;transform:translateX(-50%);align-items:center}
+.nav-links a{font-size:.82rem;letter-spacing:.02em;color:var(--dark);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--teal)}
+.nav-right{display:flex;align-items:center;gap:1.25rem}
+.nav-flags{display:flex;gap:5px}
+.nav-flags button{background:none;border:none;padding:2px;cursor:pointer;opacity:.35;transition:opacity .2s;display:flex}
+.nav-flags button.active{opacity:1}
+.flag{width:22px;height:15px;border-radius:2px;display:block}
+.nav-book{background:var(--teal);color:#fff;padding:9px 22px;border-radius:2px;font-size:.8rem;font-weight:500;letter-spacing:.04em;text-decoration:none;transition:background .2s,transform .15s}
+.nav-book:hover{background:var(--teal-mid);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--dark);border-radius:1px}
+.mob-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;z-index:199;flex-direction:column;padding:2rem 6vw;gap:1.5rem;border-bottom:1px solid var(--warm-mid)}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1rem;color:var(--dark);text-decoration:none}
+
+/* PAGE HERO — full-bleed editorial split */
+.page-hero{
+  margin-top:var(--nav-h);
+  background:var(--dark);
+  padding:7rem 6vw 6rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:end;
+  position:relative;
+  overflow:hidden
+}
+.page-hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 80% 50%, rgba(0,110,137,.18) 0%, transparent 70%);
+  pointer-events:none
+}
+.hero-eyebrow{
+  font-size:.62rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--teal-light);margin-bottom:1.5rem;display:block
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(4rem,7vw,7.5rem);
+  font-weight:700;line-height:.88;letter-spacing:-.03em;
+  color:#fff
+}
+.hero-title em{font-style:italic;color:var(--teal-light);font-weight:600}
+.hero-desc{
+  font-size:1.05rem;color:rgba(255,255,255,.55);line-height:1.85;
+  max-width:380px;padding-bottom:1.5rem;
+  border-bottom:1px solid rgba(255,255,255,.1)
+}
+
+/* STICKY SECTION NAV */
+.svc-nav{
+  display:flex;border-bottom:1px solid var(--warm-mid);
+  background:var(--white);position:sticky;top:var(--nav-h);z-index:100;
+  overflow-x:auto
+}
+.svc-nav-link{
+  font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  padding:1.1rem 2.5rem;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;white-space:nowrap;flex-shrink:0
+}
+.svc-nav-link:hover{color:var(--dark)}
+.svc-nav-link.active{color:var(--dark);border-bottom-color:var(--dark)}
+
+/* SECTION STRUCTURE */
+.svc-section{scroll-margin-top:calc(var(--nav-h) + 44px)}
+.svc-section-head{padding:5.5rem 6vw 0;background:var(--white)}
+.svc-section-head.alt{background:var(--warm-off)}
+.section-head-inner{
+  padding-bottom:3rem;
+  border-bottom:1px solid var(--warm-mid);
+  display:grid;grid-template-columns:5fr 4fr;gap:5rem;align-items:end
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(3rem,4.5vw,5rem);
+  font-weight:700;line-height:.88;letter-spacing:-.035em;color:var(--dark)
+}
+.section-title em{font-style:italic;color:var(--teal)}
+.section-intro{font-size:.9rem;color:var(--muted);line-height:1.9;max-width:420px}
+
+/* SERVICE ROWS — the main event */
+.svc-rows{display:flex;flex-direction:column}
+.svc-row{border-bottom:1px solid var(--warm-mid)}
+.svc-section-head + .svc-rows .svc-row:nth-child(odd) .svc-row-content{background:var(--white)}
+.svc-section-head + .svc-rows .svc-row:nth-child(even) .svc-row-content{background:var(--warm-off)}
+.svc-section-head.alt + .svc-rows .svc-row:nth-child(odd) .svc-row-content{background:var(--warm-off)}
+.svc-section-head.alt + .svc-rows .svc-row:nth-child(even) .svc-row-content{background:var(--white)}
+
+.svc-row-content{
+  padding:5rem 6vw;
+  display:grid;
+  grid-template-columns:1fr 240px;
+  grid-template-rows:auto auto auto;
+  column-gap:5rem;
+  row-gap:1.5rem;
+  align-items:start
+}
+.svc-row-meta{grid-column:1;grid-row:1;display:flex;align-items:center;gap:1rem}
+.svc-row-num{
+  font-size:.6rem;font-weight:400;color:rgba(0,0,0,.2);
+  letter-spacing:.25em;font-variant-numeric:tabular-nums
+}
+.svc-row-tag{
+  font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal);padding:4px 11px;border:1px solid rgba(0,110,137,.25);border-radius:100px
+}
+.svc-row-title{
+  grid-column:1;grid-row:2;
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,3.2vw,3.2rem);
+  font-weight:700;color:var(--dark);line-height:.95;letter-spacing:-.025em
+}
+.svc-row-text{
+  grid-column:1;grid-row:3;
+  font-size:.875rem;color:var(--muted);line-height:1.95;max-width:52ch
+}
+/* Aside: price + CTA — stacked right column */
+.svc-row-aside{
+  grid-column:2;grid-row:1/4;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-end;
+  gap:2rem;
+  padding:3rem 0 3rem 3rem;
+  border-left:1px solid var(--warm-mid)
+}
+.svc-row-price-wrap{text-align:right}
+.svc-row-price-amount{
+  font-family:var(--serif);
+  font-size:2.4rem;font-weight:700;color:var(--dark);
+  display:block;line-height:1;letter-spacing:-.02em
+}
+.svc-row-price-duration{
+  font-size:.7rem;color:var(--muted);display:block;
+  margin-top:.4rem;line-height:1.5
+}
+.svc-row-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;font-weight:500;color:var(--dark);text-decoration:none;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:gap .25s ease;white-space:nowrap;
+  padding:10px 20px;border:1px solid var(--dark);border-radius:2px
+}
+.svc-row-link:hover{gap:14px;background:var(--dark);color:#fff}
+
+/* CTA BAND */
+.cta-band{
+  background:var(--teal);padding:7rem 6vw;
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem
+}
+.cta-band h2{
+  font-family:var(--serif);font-size:clamp(2.2rem,3.8vw,3.6rem);
+  font-weight:700;color:#fff;line-height:1;letter-spacing:-.025em
+}
+.cta-band h2 em{font-style:italic;color:rgba(255,255,255,.5)}
+.cta-band p{color:rgba(255,255,255,.5);font-size:.9rem;margin-top:.75rem;line-height:1.7}
+.btn-cta{
+  display:inline-block;padding:16px 40px;background:#fff;color:var(--teal);
+  font-family:var(--sans);font-size:.8rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  border-radius:2px;white-space:nowrap;transition:background .2s,transform .15s
+}
+.btn-cta:hover{background:var(--warm-off);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{
+  background:var(--dark);padding:2rem 5vw;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.5rem;font-size:.72rem;color:rgba(255,255,255,.25)
+}
+footer a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .svc-row-content{grid-template-columns:1fr;grid-template-rows:auto}
+  .svc-row-aside{
+    grid-column:1;grid-row:auto;flex-direction:row;
+    align-items:center;justify-content:space-between;
+    padding:1.5rem 0 0;border-left:none;border-top:1px solid var(--warm-mid)
+  }
+  .svc-row-price-wrap{text-align:left}
+  .section-head-inner{grid-template-columns:1fr;gap:1.5rem}
+}
+@media(max-width:768px){
+  .nav-links,.nav-flags,.nav-book{display:none}.hamburger{display:flex}
+  .page-hero{grid-template-columns:1fr;gap:3rem;padding:5rem 6vw 4rem}
+  .hero-title{font-size:clamp(3.5rem,14vw,5rem)}
+  .svc-section-head{padding:4rem 6vw 0}
+  .svc-row-content{padding:4rem 6vw}
+  .cta-band{grid-template-columns:1fr;text-align:center}
+  .cta-band-action{display:flex;justify-content:center}
+}
+
+::selection{background:var(--teal);color:#fff}
+*:focus{outline:none}
+*:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* DROPDOWN */
+.nav-dropdown{position:relative}
+.nav-dropdown-toggle{display:flex;align-items:center;gap:5px;cursor:pointer}
+.nav-dropdown-toggle svg{transition:transform .2s;flex-shrink:0}
+.nav-dropdown:hover .nav-dropdown-toggle svg{transform:rotate(180deg)}
+.nav-dropdown-menu{
+  display:none;position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);
+  background:#fff;border:1px solid var(--warm-mid);border-radius:3px;
+  box-shadow:0 8px 32px rgba(0,0,0,.1);min-width:170px;
+  flex-direction:column;z-index:300;overflow:hidden
+}
+.nav-dropdown:hover .nav-dropdown-menu{display:flex}
+.nav-dropdown-menu a{
+  padding:.75rem 1.25rem;font-size:.82rem;color:var(--dark);
+  text-decoration:none;transition:background .15s,color .15s;
+  white-space:nowrap;letter-spacing:.01em
+}
+.nav-dropdown-menu a:hover{background:var(--warm-off);color:var(--teal)}
+/* MOB sub-items */
+.mob-section-label{font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:.5rem}
+.mob-sub{padding-left:1rem!important;font-size:.9rem!important;color:var(--muted)!important}
+
+
+
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="nav-logo" href="index.html"><img src="eFYZIOfinal.jpg" alt="eFYZiOTERAPEUT" height="34"></a>
+  <ul class="nav-links">
+    <li><a href="o-nas.html">O nás</a></li>
+    <li class="nav-dropdown">
+      <a href="sluzby.html" class="nav-dropdown-toggle">Služby <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="fyzioterapie.html">Fyzioterapie</a></li>
+        <li><a href="prevence.html">Prevence</a></li>
+        <li><a href="sport.html">Sport</a></li>
+      </ul>
+    </li>
+    <li><a href="skupinove-lekce.html">Skupinové lekce</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-flags">
+      <button class="active" onclick="setLang('cs')" title="Česky"><svg class="flag" viewBox="0 0 22 15"><rect width="22" height="15" fill="#D7141A"/><rect width="22" height="7.5" fill="#fff"/><polygon points="0,0 9,7.5 0,15" fill="#11457E"/></svg></button>
+      <button onclick="setLang('en')" title="English"><svg class="flag" viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0,0 L22,15 M22,0 L0,15" stroke="#fff" stroke-width="2.8"/><path d="M0,0 L22,15 M22,0 L0,15" stroke="#C8102E" stroke-width="1.6"/><path d="M11,0 V15 M0,7.5 H22" stroke="#fff" stroke-width="4.5"/><path d="M11,0 V15 M0,7.5 H22" stroke="#C8102E" stroke-width="2.8"/></svg></button>
+    </div>
+
+<main>
+
+<section class="page-hero">
+  <div>
+    <span class="hero-eyebrow">Služby</span>
+    <h1 class="hero-title">Sportovní <em>fyzioterapie</em></h1>
+  </div>
+  <div>
+    <p class="hero-desc">Na základě posouzení biomechaniky navrhujeme personalizované tréninkové plány k léčbě a prevenci zranění specifických pro každý sport.</p>
+  </div>
+</section>
+
+<div class="svc-rows">
+  <div class="svc-row">
+    <div class="svc-row-content">
+      <div class="svc-row-meta"><span class="svc-row-num">01</span><span class="svc-row-tag">Vyšetření</span></div>
+      <h2 class="svc-row-title">Sportovní předpoklady</h2>
+      <p class="svc-row-text">Konzultace a fyzioterapeutické vyšetření dle doporučení České společnosti tělovýchovného lékařství je podkladem pro posouzení sportovních předpokladů anebo způsobilosti sportovce k provádění konkrétního sportu. V některých sportovních odvětvích je provedení kineziologického vyšetření podmínkou pro zařazení sportovce do přípravy vyšší výkonnostní úrovně. Vyšetření může být pomocníkem při výběru pohybové aktivity nebo sportovního zaměření dítěte.</p>
+      <div class="svc-row-aside">
+        <div class="svc-row-price-wrap">
+          <span class="svc-row-price-amount">1 200 Kč</span>
+          <span class="svc-row-price-duration">60 min</span>
+        </div>
+        <a class="svc-row-link" href="kontakt.html">Objednat se</a>
+      </div>
+    </div>
+  </div>
+  <div class="svc-row">
+    <div class="svc-row-content" style="background:var(--warm-off)">
+      <div class="svc-row-meta"><span class="svc-row-num">02</span><span class="svc-row-tag">Sportovní rehab</span></div>
+      <h2 class="svc-row-title">Sportovní fyzioterapie</h2>
+      <p class="svc-row-text">Podstatou je pochopení mechanismu vzniku, prevence a ošetření sportovních úrazů nebo úrazů způsobených pohybovou aktivitou. Zaměřujeme se na bezpečný a efektivní návrat do tréninku s odborným dohledem nad specifickými cvičeními a úpravou tréninku. Jednotlivé lekce jsou zaměřeny na obnovu rozsahu pohybu, aktivaci konkrétních svalů a svalových skupin a výcvik stabilizace a koordinace.</p>
+      <div class="svc-row-aside">
+        <div class="svc-row-price-wrap">
+          <span class="svc-row-price-amount">1 200 Kč</span>
+          <span class="svc-row-price-duration">60 min</span>
+        </div>
+        <a class="svc-row-link" href="kontakt.html">Objednat se</a>
+      </div>
+    </div>
+  </div>
+  <div class="svc-row">
+    <div class="svc-row-content">
+      <div class="svc-row-meta"><span class="svc-row-num">03</span><span class="svc-row-tag">Kondiční trénink</span></div>
+      <h2 class="svc-row-title">Kondiční fyzio trénink</h2>
+      <p class="svc-row-text">Díky různorodým zkušenostem můžeme vytvořit unikátní tréninkový plán přímo pro vás a vaše potřeby. Plán může zahrnovat kardiovaskulární systém, sílu a výbušnost svalů a balanční, koordinační a silové cvičení. Prvky specializovaných fyzioterapeutických konceptů nabízejí výborné doplnění tréninku pro amatérské, výkonnostní i profesionální sportovce. Služby mohou být po dohodě poskytovány v místě tréninku nebo sportovního oddílu.</p>
+      <div class="svc-row-aside">
+        <div class="svc-row-price-wrap">
+          <span class="svc-row-price-amount">1 200 Kč</span>
+          <span class="svc-row-price-duration">60 min<br>v místě tréninku dle dohody</span>
+        </div>
+        <a class="svc-row-link" href="kontakt.html">Objednat se</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <div><h2>Sestavíme plán <em>pro vás</em></h2><p>Úvodní konzultace — online nebo osobně v Praze.</p></div>
+  <div><a class="btn-cta" href="kontakt.html">Objednat se</a></div>
+</div>
+</main>
+<footer>
+  <span>© 2026 eFYZiOTERAPEUT s.r.o.</span>
+  <span>Made by <a href="#">Tukast</a></span>
+</footer>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>10));
+function toggleMenu(){document.getElementById('mob-menu').classList.toggle('open')}
+function setLang(l){
+  localStorage.setItem('lang',l);
+  document.querySelectorAll('.nav-flags button').forEach(b=>b.classList.toggle('active',b.title===(l==='cs'?'Česky':'English')));
+}
+(function(){const s=localStorage.getItem('lang');if(s)setLang(s);})();
+</script>
+</body>
+</html>

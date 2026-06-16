@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joga pro funkci – eF KLUB – eFYZiOTERAPEUT</title>
+  <meta name="description" content="Jóga navržená fyzioterapeutem Kateřinou Krenarovou. Skupinové lekce a online — pro všechny úrovně. Dýchání, funkční pohyb, relaxace. Praha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet"></noscript>
+  <style>
+    :root{--teal:#006E89;--teal-mid:#0D8EA7;--teal-light:#00ACCD;--teal-pale:#e8f4f7;--dark:#191919;--warm-off:#f5f3ee;--warm-mid:#e8e4dc;--muted:#505050;--white:#fff}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+    .label{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:1rem}
+    h2.display{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.2vw,3.6rem);font-weight:700;line-height:1.1;color:var(--dark)}
+    h2.display em{font-style:italic;color:var(--teal)}
+    .body-text{font-size:1rem;line-height:1.8;color:var(--muted)}
+    .btn{display:inline-block;padding:13px 30px;border-radius:2px;font-size:.875rem;font-weight:500;font-family:'DM Sans',sans-serif;text-decoration:none;cursor:pointer;border:none;transition:all .2s}
+    .btn-solid{background:var(--teal);color:white}.btn-solid:hover{background:var(--teal-mid)}
+    .btn-outline{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}.btn-outline:hover{background:var(--teal);color:white}
+    .photo-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--warm-mid)}
+    .photo-ph-icon{width:48px;height:48px;border-radius:50%;background:rgba(0,110,137,.12);display:flex;align-items:center;justify-content:center}
+    .photo-ph-icon svg{width:20px;height:20px}
+    .photo-ph-label{font-size:.75rem;font-weight:500;color:var(--teal);text-align:center;padding:0 1.5rem;line-height:1.5}
+    .photo-ph-sub{font-size:.68rem;color:var(--muted);text-align:center;padding:0 2rem}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,110,137,.08);transition:box-shadow .3s}
+    nav.scrolled{box-shadow:0 1px 24px rgba(0,0,0,.06)}
+    .nav-logo img{height:34px;display:block}
+    .nav-centre{display:flex;gap:2.5rem;list-style:none;position:absolute;left:50%;transform:translateX(-50%);align-items:center}
+    .nav-centre a{font-size:.85rem;color:var(--dark);text-decoration:none;transition:color .2s}.nav-centre a:hover,.nav-centre a.active{color:var(--teal)}
+    .nav-right{display:flex;align-items:center;gap:1rem}
+    .nav-flags{display:flex;gap:6px;align-items:center}
+    .nav-flags button{background:none;border:none;padding:2px;cursor:pointer;opacity:.4;transition:opacity .2s,transform .15s;display:flex;align-items:center}
+    .nav-flags button.active{opacity:1}.nav-flags button:hover{opacity:.75;transform:scale(1.08)}
+    .flag{width:22px;height:15px;border-radius:2px;display:block;overflow:hidden}
+    .nav-book{background:var(--teal);color:white;padding:9px 20px;border-radius:2px;font-size:.82rem;font-weight:500;text-decoration:none;transition:background .2s}.nav-book:hover{background:var(--teal-mid)}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+    .hamburger span{display:block;width:22px;height:1.5px;background:var(--dark);border-radius:1px}
+    .nav-dropdown{position:relative;display:flex;align-items:center}
+    .nav-dropdown-btn{background:none;border:none;font-size:.85rem;color:var(--dark);cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;padding:0;transition:color .2s}
+    .nav-dropdown-btn:hover,.nav-dropdown-btn.open{color:var(--teal)}
+    .nav-dropdown-btn svg{width:10px;height:10px;transition:transform .2s}
+    .nav-dropdown-btn.open svg{transform:rotate(180deg)}
+    .nav-dropdown-menu{position:absolute;top:calc(100% + 12px);left:0;background:white;border:1px solid var(--warm-mid);border-radius:2px;min-width:220px;box-shadow:0 8px 32px rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+    .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown-menu.open{opacity:1;visibility:visible;transform:none}
+    .nav-dropdown-item{display:block;padding:.85rem 1.25rem;font-size:.85rem;color:var(--dark);text-decoration:none;border-bottom:1px solid var(--warm-mid);transition:background .15s,color .15s}
+    .nav-dropdown-item:last-child{border-bottom:none}
+    .nav-dropdown-item:hover{background:var(--warm-off);color:var(--teal)}
+    .nav-dropdown-item-sub{font-size:.72rem;color:var(--muted);margin-top:1px;display:block}
+    .mob-menu{display:none;position:fixed;top:64px;left:0;right:0;background:white;z-index:99;flex-direction:column;padding:2rem 5vw;gap:1.5rem;border-bottom:1px solid var(--warm-mid)}
+    .mob-menu.open{display:flex}
+    .mob-menu a{font-size:1rem;color:var(--dark);text-decoration:none}
+    /* YOGA HERO — full bleed split */
+    .yoga-hero{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 64px)}
+    .yoga-hero-photo{position:relative;overflow:hidden;background:var(--warm-mid)}
+    .yoga-hero-photo .photo-ph{position:absolute;inset:0}
+    .yoga-hero-content{background:var(--warm-off);padding:8vw 5vw 6vw;display:flex;flex-direction:column;justify-content:center;gap:1.75rem}
+    .yoga-hero-label{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+    .yoga-hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,5.5vw,6.5rem);font-weight:700;line-height:.95;letter-spacing:-.02em;color:var(--dark)}
+    .yoga-hero-h1 em{color:var(--teal);font-style:italic}
+    .yoga-tags{display:flex;flex-wrap:wrap;gap:8px}
+    .yoga-tag{font-size:.72rem;border:1px solid rgba(0,110,137,.25);color:var(--teal);border-radius:1px;padding:4px 12px}
+    /* ABOUT YOGA */
+    .yoga-about{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white)}
+    .yoga-about-content{padding:7rem 6vw;display:flex;flex-direction:column;gap:1.75rem}
+    .yoga-about-photo{position:relative;overflow:hidden;background:var(--warm-mid);min-height:400px}
+    .yoga-about-photo .photo-ph{position:absolute;inset:0}
+    /* WHAT TO EXPECT */
+    .what-to-expect{background:var(--warm-off);padding:7rem 6vw}
+    .expect-head{margin-bottom:4rem}
+    .expect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--warm-mid)}
+    .expect-card{padding:2.5rem 2rem;border-right:1px solid var(--warm-mid)}
+    .expect-card:last-child{border-right:none}
+    .expect-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--dark);margin-bottom:.75rem}
+    .expect-body{font-size:.875rem;color:var(--muted);line-height:1.75}
+    /* SCHEDULE */
+    .schedule{padding:7rem 6vw;background:var(--white)}
+    .schedule-head{margin-bottom:3rem}
+    .schedule-table{display:flex;flex-direction:column;max-width:720px}
+    .schedule-row{display:grid;grid-template-columns:120px 1fr auto;gap:1.5rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--warm-mid)}
+    .schedule-row:first-child{border-top:1px solid var(--warm-mid)}
+    .schedule-day{font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+    .schedule-info{display:flex;flex-direction:column;gap:3px}
+    .schedule-name{font-size:.95rem;font-weight:500;color:var(--dark)}
+    .schedule-meta{font-size:.78rem;color:var(--muted)}
+    .schedule-badge{font-size:.65rem;background:var(--teal-pale);color:var(--teal);padding:3px 10px;border-radius:1px;white-space:nowrap;font-weight:500;letter-spacing:.05em}
+    .schedule-badge--online{background:var(--dark);color:white}
+    .btn-outline-white{background:transparent;color:white;border:1.5px solid rgba(255,255,255,.5)}.btn-outline-white:hover{border-color:white;background:rgba(255,255,255,.08)}
+    /* FAQ */
+    .faq-section{background:var(--white);padding:7rem 6vw}
+    .faq-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+    .faq-photo{aspect-ratio:3/4;border-radius:2px;overflow:hidden;position:relative;background:var(--warm-mid)}
+    .faq-photo .photo-ph{position:absolute;inset:0}
+    .faq-inner{display:flex;flex-direction:column}
+    .faq-header{margin-bottom:3rem}
+    .faq-item{border-bottom:1px solid var(--warm-mid)}
+    .faq-btn{width:100%;background:none;border:none;padding:1.25rem 0;display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:400;color:var(--dark);cursor:pointer;text-align:left;gap:1rem;transition:color .2s}.faq-btn:hover{color:var(--teal)}
+    .faq-icon{width:18px;height:18px;flex-shrink:0;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;transition:transform .3s,background .2s,border-color .2s}
+    .faq-item.open .faq-icon{transform:rotate(45deg);background:var(--teal);border-color:var(--teal);color:white}
+    .faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+    .faq-body-inner{overflow:hidden;padding:0;font-size:.9rem;color:var(--muted);line-height:1.8;transition:padding .28s ease}
+    .faq-item.open .faq-body{grid-template-rows:1fr}
+    .faq-item.open .faq-body-inner{padding:0 0 1.25rem}
+    /* CTA */
+    .cta-band{background:var(--teal);padding:6rem 6vw;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+    .cta-band h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,3rem);font-weight:700;color:white;line-height:1.1}
+    .cta-band h2 em{font-style:italic;color:var(--teal-light)}
+    .cta-band p{color:rgba(255,255,255,.65);font-size:1rem;margin-top:.5rem}
+    footer{background:var(--teal);color:rgba(255,255,255,.7);padding:4rem 5vw 2rem}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+    @media(max-width:1024px){
+      .expect-grid{grid-template-columns:1fr}.expect-card{border-right:none;border-bottom:1px solid var(--warm-mid)}.expect-card:last-child{border-bottom:none}
+    }
+    @media(max-width:768px){
+      section[style*="grid-template-columns:320px"]{grid-template-columns:1fr;grid-template-rows:280px auto}
+      .nav-centre,.nav-flags,.nav-book{display:none}.hamburger{display:flex}
+      .yoga-hero{grid-template-columns:1fr;min-height:auto}.yoga-hero-photo{min-height:60vw}.yoga-hero-content{padding:4rem 6vw}
+      .yoga-hero-h1{font-size:clamp(2.8rem,10vw,4rem)}
+      .yoga-about{grid-template-columns:1fr}.yoga-about-photo{min-height:55vw}.yoga-about-content{padding:4rem 6vw}
+      .faq-layout{grid-template-columns:1fr}.faq-photo{aspect-ratio:16/9}
+      .schedule-row{grid-template-columns:1fr;gap:.5rem}
+      .cta-band{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+<nav id="nav">
+  <a class="nav-logo" href="index.html"><img src="eFYZIOfinal2.jpg" alt="eFYZiOTERAPEUT" width="160" height="34" loading="eager"></a>
+  <ul class="nav-centre">
+    <li><a href="o-nas.html" data-cs="O nás" data-en="About">O nás</a></li>
+    <li class="nav-dropdown">
+      <button class="nav-dropdown-btn" id="svc-btn" onclick="toggleDropdown()" data-cs="Služby" data-en="Services" aria-haspopup="true" aria-expanded="false" aria-label="Služby - rozbalit menu">Služby <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="nav-dropdown-menu" id="svc-menu">
+        <a class="nav-dropdown-item" href="fyzioterapie.html" data-cs="Fyzioterapie" data-en="Physiotherapy">Fyzioterapie<span class="nav-dropdown-item-sub" data-cs="Konzultace, kontrolní návštěva, kinezioterapie" data-en="Consultation, follow-up, kinesiotherapy">Konzultace, kontrolní návštěva, kinezioterapie</span></a>
+        <a class="nav-dropdown-item" href="prevence.html" data-cs="Prevence" data-en="Prevention">Prevence<span class="nav-dropdown-item-sub" data-cs="Kineziologie, fyzio masáž, fyzio jóga" data-en="Kinesiology, physio massage, physio yoga">Kineziologie, fyzio masáž, fyzio jóga</span></a>
+        <a class="nav-dropdown-item" href="sport.html" data-cs="Sport" data-en="Sport">Sport<span class="nav-dropdown-item-sub" data-cs="Sportovní předpoklady, fyzioterapie, kondiční trénink" data-en="Sports assessment, physiotherapy, conditioning">Sportovní předpoklady, fyzioterapie, kondiční trénink</span></a>
+      </div>
+    </li>
+    <li><a href="joga.html" class="active" data-cs="Joga pro funkci" data-en="Yoga">Joga pro funkci</a></li>
+    <li><a href="cenik.html" data-cs="Ceník" data-en="Pricing">Ceník</a></li>
+    <li><a href="kontakt.html" data-cs="Kontakt" data-en="Contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-flags">
+      <button class="active" onclick="setLang('cs')" title="Česky" aria-label="Přepnout na češtinu"><svg class="flag" viewBox="0 0 22 15"><rect width="22" height="15" fill="#D7141A"/><rect width="22" height="7.5" fill="#fff"/><polygon points="0,0 9,7.5 0,15" fill="#11457E"/></svg></button>
+      <button onclick="setLang('en')" title="English" aria-label="Switch to English"><svg class="flag" viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0,0 L22,15 M22,0 L0,15" stroke="#fff" stroke-width="2.8"/><path d="M0,0 L22,15 M22,0 L0,15" stroke="#C8102E" stroke-width="1.6"/><path d="M11,0 V15 M0,7.5 H22" stroke="#fff" stroke-width="4.5"/><path d="M11,0 V15 M0,7.5 H22" stroke="#C8102E" stroke-width="2.8"/></svg></button>
+    </div>
+    <a class="nav-book" href="#schedule" data-cs="Přihlásit se" data-en="Sign up">Přihlásit se</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu">
+  <a href="o-nas.html" onclick="toggleMenu()" data-cs="O nás" data-en="About">O nás</a>
+  <a href="sluzby.html" onclick="toggleMenu()" data-cs="Služby" data-en="Services">Služby</a>
+  <a href="joga.html" onclick="toggleMenu()" data-cs="Joga pro funkci" data-en="Yoga">Joga pro funkci</a>
+  <a href="cenik.html" onclick="toggleMenu()" data-cs="Ceník" data-en="Pricing">Ceník</a>
+  <a href="kontakt.html" onclick="toggleMenu()" data-cs="Kontakt" data-en="Contact">Kontakt</a>
+  <a class="btn btn-solid" href="#schedule" onclick="toggleMenu()" style="text-align:center" data-cs="Přihlásit se" data-en="Sign up">Přihlásit se</a>
+</div>
+
+<main>
+<section class="yoga-hero">
+  <div class="yoga-hero-photo">
+    <img src="assets/photos/cviceni-skupinove.jpg" alt="Jóga skupina" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+  </div>
+  <div class="yoga-hero-content reveal">
+    <span class="yoga-hero-label" data-cs="eF KLUB" data-en="eF KLUB">eF KLUB</span>
+    <h1 class="yoga-hero-h1" data-cs="Joga pro<br><em>funkci</em>" data-en="Yoga for<br><em>function</em>">Joga pro<br><em>funkci</em></h1>
+    <p class="body-text" data-cs="Jóga navržená fyzioterapeutem — ne pro flexibilitu, ale pro to, jak vaše tělo funguje v každodenním pohybu." data-en="Yoga designed by a physiotherapist — not for flexibility, but for how your body functions in everyday movement.">Jóga navržená fyzioterapeutem — ne pro flexibilitu, ale pro to, jak vaše tělo funguje v každodenním pohybu.</p>
+    <div class="yoga-tags">
+      <span class="yoga-tag" data-cs="Začátečníci vítáni" data-en="Beginners welcome">Začátečníci vítáni</span>
+      <span class="yoga-tag" data-cs="Skupiny & online" data-en="Groups & online">Skupiny & online</span>
+      <span class="yoga-tag" data-cs="Dýchání & relaxace" data-en="Breathing & relaxation">Dýchání & relaxace</span>
+      <span class="yoga-tag" data-cs="Všechny úrovně" data-en="All levels">Všechny úrovně</span>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem">
+      <a class="btn btn-solid" href="#schedule" data-cs="Zobrazit rozvrh" data-en="View schedule">Zobrazit rozvrh</a>
+      <a class="btn btn-outline" href="kontakt.html" data-cs="Přihlásit se" data-en="Sign up">Přihlásit se</a>
+    </div>
+  </div>
+</section>
+
+<section class="yoga-about">
+  <div class="yoga-about-content reveal">
+    <span class="label" data-cs="O projektu" data-en="About the project">O projektu</span>
+    <h2 class="display" data-cs="Proč <em>funkční jóga?</em>" data-en="Why <em>functional yoga?</em>">Proč <em>funkční jóga?</em></h2>
+    <p class="body-text" data-cs="Většina lidí přichází na jógu pro flexibilitu nebo relaxaci. To je v pořádku — ale fyzioterapeutický přístup jde hlouběji. Zajímá nás, jak tělo pohybuje, jak dýchá, co kompenzuje a proč." data-en="Most people come to yoga for flexibility or relaxation. That's fine — but the physiotherapeutic approach goes deeper. We're interested in how the body moves, how it breathes, what it compensates for and why.">Většina lidí přichází na jógu pro flexibilitu nebo relaxaci. To je v pořádku — ale fyzioterapeutický přístup jde hlouběji. Zajímá nás, jak tělo pohybuje, jak dýchá, co kompenzuje a proč.</p>
+    <p class="body-text" data-cs="Každá lekce je strukturovaná tak, aby posílila funkční pohybové vzorce, zlepšila dýchání a nabídla prostor pro vědomou relaxaci. Nepotřebujete být fit, flexibilní ani mít žádnou zkušenost s jógou." data-en="Every class is structured to strengthen functional movement patterns, improve breathing and offer space for conscious relaxation. You don't need to be fit, flexible or have any yoga experience.">Každá lekce je strukturovaná tak, aby posílila funkční pohybové vzorce, zlepšila dýchání a nabídla prostor pro vědomou relaxaci. Nepotřebujete být fit, flexibilní ani mít žádnou zkušenost s jógou.</p>
+  </div>
+  <div class="yoga-about-photo">
+    <img src="assets/photos/cviceni-individualni.jpg" alt="Cvičení" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+  </div>
+</section>
+
+<section class="what-to-expect">
+  <div class="expect-head reveal">
+    <span class="label" data-cs="Struktura lekce" data-en="Class structure">Struktura lekce</span>
+    <h2 class="display" data-cs="Co vás <em>čeká</em>" data-en="What to <em>expect</em>">Co vás <em>čeká</em></h2>
+  </div>
+  <div class="expect-grid">
+    <div class="expect-card reveal">
+      <div class="expect-title" data-cs="Dýchání" data-en="Breathing">Dýchání</div>
+      <p class="expect-body" data-cs="Každá lekce začíná vědomým dýcháním. Pracujeme s dechovými vzorci, které ovlivňují pohyb, svalové napětí i celkový stav nervového systému." data-en="Every class starts with conscious breathing. We work with breathing patterns that influence movement, muscle tension and the overall state of the nervous system.">Každá lekce začíná vědomým dýcháním. Pracujeme s dechovými vzorci, které ovlivňují pohyb, svalové napětí i celkový stav nervového systému.</p>
+    </div>
+    <div class="expect-card reveal" style="transition-delay:.1s">
+      <div class="expect-title" data-cs="Funkční pohyb" data-en="Functional movement">Funkční pohyb</div>
+      <p class="expect-body" data-cs="Střední část lekce je zaměřena na pohybové vzorce — stability, koordinace a síly. Asány jsou vybrané tak, aby podporovaly pohyb, který potřebujete v každodenním životě." data-en="The middle part of the class focuses on movement patterns — stability, coordination and strength. Asanas are selected to support the movement you need in everyday life.">Střední část lekce je zaměřena na pohybové vzorce — stability, koordinace a síly. Asány jsou vybrané tak, aby podporovaly pohyb, který potřebujete v každodenním životě.</p>
+    </div>
+    <div class="expect-card reveal" style="transition-delay:.2s">
+      <div class="expect-title" data-cs="Relaxace" data-en="Relaxation">Relaxace</div>
+      <p class="expect-body" data-cs="Závěr každé lekce patří vědomé relaxaci. Prostor pro integraci pohybu a zklidnění nervového systému — stejně důležitý jako samotný pohyb." data-en="The end of every class belongs to conscious relaxation. Space for integrating movement and calming the nervous system — just as important as the movement itself.">Závěr každé lekce patří vědomé relaxaci. Prostor pro integraci pohybu a zklidnění nervového systému — stejně důležitý jako samotný pohyb.</p>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="schedule">
+  <div class="schedule-head reveal">
+    <span class="label" data-cs="Rozvrh" data-en="Schedule">Rozvrh</span>
+    <h2 class="display" data-cs="Aktuální <em>rozvrh</em>" data-en="Current <em>schedule</em>">Aktuální <em>rozvrh</em></h2>
+  </div>
+  <div class="schedule-table reveal">
+    <div class="schedule-row">
+      <div class="schedule-day" data-cs="Pondělí" data-en="Monday">Pondělí</div>
+      <div class="schedule-info">
+        <div class="schedule-name" data-cs="Ranní jóga pro funkci" data-en="Morning functional yoga">Ranní jóga pro funkci</div>
+        <div class="schedule-meta">07:00 – 08:00 · [místo, Praha]</div>
+      </div>
+      <span class="schedule-badge" data-cs="Skupinová" data-en="Group">Skupinová</span>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day" data-cs="Středa" data-en="Wednesday">Středa</div>
+      <div class="schedule-info">
+        <div class="schedule-name" data-cs="Večerní jóga pro funkci" data-en="Evening functional yoga">Večerní jóga pro funkci</div>
+        <div class="schedule-meta">18:00 – 19:00 · [místo, Praha]</div>
+      </div>
+      <span class="schedule-badge" data-cs="Skupinová" data-en="Group">Skupinová</span>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day" data-cs="Pátek" data-en="Friday">Pátek</div>
+      <div class="schedule-info">
+        <div class="schedule-name" data-cs="Jóga pro funkci — začátečníci" data-en="Functional yoga — beginners">Jóga pro funkci — začátečníci</div>
+        <div class="schedule-meta">10:00 – 11:00 · [místo, Praha]</div>
+      </div>
+      <span class="schedule-badge" data-cs="Skupinová" data-en="Group">Skupinová</span>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day" data-cs="Kdykoli" data-en="Anytime">Kdykoli</div>
+      <div class="schedule-info">
+        <div class="schedule-name" data-cs="Online lekce" data-en="Online class">Online lekce</div>
+        <div class="schedule-meta" data-cs="Individuální termín — domluvit přes kontakt" data-en="Individual time — arrange via contact">Individuální termín — domluvit přes kontakt</div>
+      </div>
+      <span class="schedule-badge schedule-badge--online">Online</span>
+    </div>
+  </div>
+  <p style="font-size:.8rem;color:var(--muted);margin-top:1.5rem" class="reveal" data-cs="* Rozvrh je provizorní — aktuální termíny vždy ověřte přes kontaktní formulář." data-en="* Schedule is provisional — always confirm current times via the contact form.">* Rozvrh je provizorní — aktuální termíny vždy ověřte přes kontaktní formulář.</p>
+  <div style="margin-top:2rem" class="reveal">
+    <a class="btn btn-solid" href="kontakt.html" data-cs="Přihlásit se na lekci" data-en="Sign up for a class">Přihlásit se na lekci</a>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="faq-layout">
+    <div class="faq-photo reveal">
+      <img src="assets/photos/o-nas-2.jpg" alt="Jóga" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+    </div>
+    <div class="faq-inner reveal">
+      <div class="faq-header">
+        <span class="label" data-cs="Časté dotazy" data-en="FAQ">Časté dotazy</span>
+        <h2 class="display" style="font-size:clamp(1.8rem,2.5vw,2.6rem)" data-cs="Otázky k <em>józe</em>" data-en="Questions about <em>yoga</em>">Otázky k <em>józe</em></h2>
+      </div>
+      <div class="faq-item"><button class="faq-btn" onclick="faq(this)"><span data-cs="Potřebuji mít zkušenosti s jógou?" data-en="Do I need yoga experience?">Potřebuji mít zkušenosti s jógou?</span><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-body-inner" data-cs="Ne, vůbec ne. Lekce jsou otevřené pro všechny úrovně. Začátečníci jsou vítáni a tempo lekce je přizpůsobeno skupině." data-en="Not at all. Classes are open to all levels. Beginners are welcome and the pace is adapted to the group.">Ne, vůbec ne. Lekce jsou otevřené pro všechny úrovně. Začátečníci jsou vítáni a tempo lekce je přizpůsobeno skupině.</div></div></div>
+      <div class="faq-item"><button class="faq-btn" onclick="faq(this)"><span data-cs="Co si mám vzít s sebou?" data-en="What should I bring?">Co si mám vzít s sebou?</span><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-body-inner" data-cs="Pohodlné oblečení na cvičení a pokud máte vlastní podložku, vezměte ji. Podložky jsou k dispozici i na místě. Doporučujeme přijít 5 minut před začátkem." data-en="Comfortable exercise clothing and your own mat if you have one. Mats are also available on site. We recommend arriving 5 minutes before the start.">Pohodlné oblečení na cvičení a pokud máte vlastní podložku, vezměte ji. Podložky jsou k dispozici i na místě. Doporučujeme přijít 5 minut před začátkem.</div></div></div>
+      <div class="faq-item"><button class="faq-btn" onclick="faq(this)"><span data-cs="Mohu přijít, pokud mám zranění?" data-en="Can I come if I have an injury?">Mohu přijít, pokud mám zranění?</span><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-body-inner" data-cs="Záleží na typu zranění. Napište nám před přihlášením a společně zjistíme, zda je lekce pro vás vhodná. Případně doporučujeme začít individuální fyzioterapeutickou konzultací." data-en="It depends on the type of injury. Write to us before signing up and we'll find out together whether the class is suitable for you. If needed, we recommend starting with an individual physiotherapy consultation.">Záleží na typu zranění. Napište nám před přihlášením a společně zjistíme, zda je lekce pro vás vhodná. Případně doporučujeme začít individuální fyzioterapeutickou konzultací.</div></div></div>
+      <div class="faq-item"><button class="faq-btn" onclick="faq(this)"><span data-cs="Jsou lekce online i prezenčně?" data-en="Are classes online and in-person?">Jsou lekce online i prezenčně?</span><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-body-inner" data-cs="Ano, nabízíme obě možnosti. Skupinové lekce probíhají prezenčně v Praze, individuální lekce lze domluvit online." data-en="Yes, we offer both options. Group classes take place in-person in Prague, individual classes can be arranged online.">Ano, nabízíme obě možnosti. Skupinové lekce probíhají prezenčně v Praze, individuální lekce lze domluvit online.</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section style="display:grid;grid-template-columns:320px 1fr;min-height:480px;background:var(--dark)">
+  <div style="overflow:hidden;position:relative">
+    <img src="efklub.png" alt="eF KLUB" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
+  </div>
+  <div style="padding:6rem 5vw;display:flex;flex-direction:column;justify-content:center;gap:1.5rem">
+    <span class="label" style="color:rgba(255,255,255,.5)" data-cs="eF KLUB" data-en="eF KLUB">eF KLUB</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,3.2rem);font-weight:700;color:white;line-height:1.1" data-cs="Malé kurzy, <em style='color:var(--teal-light);font-style:italic'>velký dopad</em>" data-en="Small classes, <em style='color:var(--teal-light);font-style:italic'>big impact</em>">Malé kurzy, <em style="color:var(--teal-light);font-style:italic">velký dopad</em></h2>
+    <p style="font-size:1rem;line-height:1.8;color:rgba(255,255,255,.65)" data-cs="eF KLUB je pro ty, co mají podobné cíle. Kurzy o malém počtu — aby se mohlo vyhovět potřebám každého individuálně. Můžete si zaplatit celý kurz (6 lekcí) nebo každou lekci zvlášť." data-en="eF KLUB is for people who share similar goals. Small group classes — so we can meet each person's needs individually. Pay for the full course (6 classes) or each class separately.">eF KLUB je pro ty, co mají podobné cíle. Kurzy o malém počtu — aby se mohlo vyhovět potřebám každého individuálně. Můžete si zaplatit celý kurz (6 lekcí) nebo každou lekci zvlášť.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem">
+      <a class="btn btn-solid" href="kontakt.html" data-cs="Přihlásit se" data-en="Sign up">Přihlásit se</a>
+      <a class="btn btn-outline-white" href="cenik.html" data-cs="Zobrazit ceník" data-en="View pricing">Zobrazit ceník</a>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <div>
+    <h2 data-cs="Přidejte se k <em>eF KLUBU</em>" data-en="Join <em>eF KLUB</em>">Přidejte se k <em>eF KLUBU</em></h2>
+    <p data-cs="Přihlaste se na první lekci — první návštěva bez závazků." data-en="Sign up for the first class — first visit with no commitment.">Přihlaste se na první lekci — první návštěva bez závazků.</p>
+  </div>
+  <a class="btn" style="background:white;color:var(--teal)" href="kontakt.html" data-cs="Přihlásit se" data-en="Sign up">Přihlásit se</a>
+</div>
+
+</main>
+<footer style="background:#006E89;padding:1.5rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.75rem;color:rgba(255,255,255,.4);font-family:'DM Sans',sans-serif">
+  <span>© 2026 eFYZiOTERAPEUT s.r.o.</span>
+  <span>Made by <a href="#" style="color:rgba(255,255,255,.55);text-decoration:none">Tukast</a></span>
+</footer>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>10));
+function toggleMenu(){document.getElementById('mob-menu').classList.toggle('open')}
+function faq(btn){const i=btn.closest('.faq-item'),o=i.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function toggleDropdown(){const btn=document.getElementById('svc-btn');const menu=document.getElementById('svc-menu');btn.classList.toggle('open');menu.classList.toggle('open')}
+document.addEventListener('click',function(e){const dd=document.querySelector('.nav-dropdown');if(dd&&!dd.contains(e.target)){document.getElementById('svc-btn')?.classList.remove('open');document.getElementById('svc-menu')?.classList.remove('open')}});
+function setLang(l,save){if(save!==false)localStorage.setItem('lang',l);document.querySelectorAll('.nav-flags button').forEach(b=>b.classList.toggle('active',b.title===(l==='cs'?'Česky':'English')));document.querySelectorAll('[data-cs]').forEach(el=>{const v=el.getAttribute('data-'+l);if(v)el.innerHTML=v})}
+(function(){const s=localStorage.getItem('lang');if(s)setLang(s,false);})();
+</script>
+</body>
+</html>
