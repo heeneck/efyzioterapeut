@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skupinové lekce — eFYZiOTERAPEUT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --teal:#006E89; --teal-mid:#0D8EA7; --teal-light:#00ACCD; --teal-pale:#ddf0f5;
+  --teal-bg:#005f78; --dark:#111; --muted:#737373;
+  --warm-off:#f6f4ef; --warm-mid:#e6e1d8; --white:#fff;
+  --radius:6px; --max:1200px;
+}
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; font-weight:300; color:var(--dark); background:var(--warm-off); -webkit-font-smoothing:antialiased; }
+::selection { background:var(--teal-pale); color:var(--teal); }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,.97); backdrop-filter:blur(16px); border-bottom:1px solid var(--warm-mid); height:68px; display:flex; align-items:center; transition:box-shadow .3s; }
+nav.scrolled { box-shadow:0 2px 24px rgba(0,0,0,.07); }
+.nav-inner { max-width:var(--max); margin:0 auto; padding:0 48px; width:100%; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:48px; }
+.nav-logo { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--dark); text-decoration:none; border:1px solid var(--warm-mid); padding:7px 14px; border-radius:3px; white-space:nowrap; transition:border-color .2s,color .2s; }
+.nav-logo:hover { border-color:var(--teal); color:var(--teal); }
+.nav-links { display:flex; align-items:center; justify-content:center; gap:40px; list-style:none; }
+.nav-links a { font-size:14px; font-weight:400; color:var(--dark); text-decoration:none; transition:color .2s; }
+.nav-links a:hover, .nav-links a.active { color:var(--teal); }
+.nav-dropdown { position:relative; }
+.nav-dropdown > a { display:flex; align-items:center; gap:5px; }
+.nav-dropdown > a::after { content:'∨'; font-size:10px; opacity:.45; transition:transform .2s; }
+.nav-dropdown:hover > a::after { transform:rotate(180deg); }
+.dropdown-menu { opacity:0; pointer-events:none; position:absolute; top:calc(100% + 20px); left:50%; transform:translateX(-50%) translateY(-6px); background:var(--white); border:1px solid var(--warm-mid); border-radius:var(--radius); box-shadow:0 12px 40px rgba(0,0,0,.1); min-width:230px; overflow:hidden; transition:opacity .2s,transform .2s; }
+.nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { opacity:1; pointer-events:all; transform:translateX(-50%) translateY(0); }
+.dropdown-menu a { display:block; padding:13px 20px; font-size:13.5px; color:var(--dark); text-decoration:none; border-bottom:1px solid var(--warm-mid); transition:background .15s,color .15s; }
+.dropdown-menu a:last-child { border-bottom:none; }
+.dropdown-menu a:hover { background:var(--warm-off); color:var(--teal); }
+.nav-right { display:flex; align-items:center; justify-content:flex-end; gap:20px; }
+.nav-flags { display:flex; align-items:center; gap:6px; }
+.nav-flags a { font-size:22px; text-decoration:none; opacity:.5; transition:opacity .2s; line-height:1; }
+.nav-flags a.active { opacity:1; }
+.btn-nav { display:inline-block; background:var(--teal); color:var(--white); padding:10px 22px; font-size:13.5px; font-weight:500; text-decoration:none; border-radius:var(--radius); white-space:nowrap; transition:background .2s,transform .2s; }
+.btn-nav:hover { background:var(--teal-mid); transform:translateY(-1px); }
+
+/* HERO */
+.page-hero { margin-top:68px; min-height:60vh; display:grid; grid-template-columns:1fr 1fr; }
+.hero-left { background:var(--warm-off); display:flex; align-items:center; padding:80px 64px 80px 80px; }
+.hero-text { max-width:520px; }
+.section-label { font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); margin-bottom:20px; display:block; }
+.hero-title { font-family:'Playfair Display',serif; font-size:clamp(48px,5vw,80px); font-weight:800; line-height:1.0; letter-spacing:-0.02em; color:var(--dark); margin-bottom:28px; }
+.hero-title em { font-style:italic; color:var(--teal); }
+.hero-sub { font-size:16px; line-height:1.8; color:var(--muted); margin-bottom:36px; }
+.btn-primary { display:inline-block; background:var(--teal); color:var(--white); padding:14px 30px; font-size:14px; font-weight:500; text-decoration:none; border-radius:var(--radius); transition:background .2s,transform .2s; }
+.btn-primary:hover { background:var(--teal-mid); transform:translateY(-1px); }
+.hero-right { background:#ddd8cf; overflow:hidden; }
+.hero-right .img-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(0,0,0,.3); }
+
+/* INTRO STRIP */
+.intro-strip { background:var(--white); padding:64px 48px; border-top:1px solid var(--warm-mid); border-bottom:1px solid var(--warm-mid); }
+.intro-strip-inner { max-width:var(--max); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.intro-strip h2 { font-family:'Playfair Display',serif; font-size:clamp(28px,3vw,40px); font-weight:700; color:var(--dark); line-height:1.15; letter-spacing:-0.01em; }
+.intro-strip h2 em { font-style:italic; color:var(--teal); }
+.intro-strip p { font-size:15px; line-height:1.8; color:var(--muted); }
+
+/* CLASSES GRID */
+.classes-section { background:var(--white); padding:80px 48px; }
+.classes-inner { max-width:var(--max); margin:0 auto; }
+.classes-inner h2 { font-family:'Playfair Display',serif; font-size:clamp(32px,3.5vw,48px); font-weight:700; letter-spacing:-0.01em; color:var(--dark); margin-top:8px; margin-bottom:48px; }
+.classes-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.class-card { background:var(--warm-off); border-radius:var(--radius); overflow:hidden; border:1px solid rgba(0,0,0,.04); transition:transform .25s,box-shadow .25s; }
+.class-card:hover { transform:translateY(-3px); box-shadow:0 12px 40px rgba(0,0,0,.08); }
+.class-img { height:260px; background:#ddd8cf; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(0,0,0,.3); }
+.class-body { padding:32px 32px 36px; position:relative; }
+.class-body::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--teal); opacity:0; transition:opacity .3s; }
+.class-card:hover .class-body::before { opacity:1; }
+.class-price { font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin-bottom:12px; display:block; }
+.class-name { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; line-height:1.15; color:var(--dark); margin-bottom:6px; letter-spacing:-0.01em; }
+.class-duration { font-size:12px; color:var(--muted); margin-bottom:18px; letter-spacing:.04em; }
+.class-desc { font-size:14px; line-height:1.8; color:var(--muted); }
+.class-note { margin-top:14px; font-size:12.5px; font-style:italic; color:var(--muted); opacity:.8; }
+
+/* INFO STRIP */
+.info-strip { background:var(--warm-off); padding:64px 48px; }
+.info-strip-inner { max-width:var(--max); margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+.info-item { display:flex; flex-direction:column; gap:10px; }
+.info-icon { width:44px; height:44px; background:var(--teal-pale); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; color:var(--teal); }
+.info-label { font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); }
+.info-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--dark); }
+.info-text { font-size:13.5px; line-height:1.7; color:var(--muted); }
+
+/* ORDINACE SECTION */
+.ordinace-section { background:var(--white); padding:80px 48px; }
+.ordinace-inner { max-width:var(--max); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.ordinace-photo { aspect-ratio:4/3; border-radius:var(--radius); overflow:hidden; background:#ddd8cf; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(0,0,0,.3); }
+.ordinace-content { display:flex; flex-direction:column; gap:24px; }
+.ordinace-title { font-family:'Playfair Display',serif; font-size:clamp(32px,3.5vw,46px); font-weight:700; line-height:1.1; color:var(--dark); letter-spacing:-0.01em; margin-top:4px; }
+.ordinace-title em { font-style:italic; color:var(--teal); }
+.ordinace-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ordinace-card { padding:20px; background:var(--warm-off); border-radius:var(--radius); border-left:3px solid var(--teal); }
+.ordinace-card-tag { font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; display:block; }
+.ordinace-card-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--dark); margin-bottom:8px; }
+.ordinace-card-addr { font-size:13px; color:var(--muted); line-height:1.65; }
+.ordinace-card-note { font-size:11.5px; color:var(--muted); opacity:.7; margin-top:4px; }
+.arrow-link { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:500; color:var(--teal); text-decoration:none; transition:gap .2s; }
+.arrow-link:hover { gap:14px; }
+
+/* CTA */
+.cta-band { background:var(--teal); padding:80px 48px; display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap; }
+.cta-band h2 { font-family:'Playfair Display',serif; font-size:clamp(28px,3vw,42px); font-weight:700; color:var(--white); line-height:1.1; letter-spacing:-0.01em; }
+.cta-band h2 em { font-style:italic; color:rgba(255,255,255,.7); }
+.cta-band p { font-size:15px; color:rgba(255,255,255,.65); margin-top:8px; }
+.btn-white { display:inline-block; background:var(--white); color:var(--teal); padding:14px 30px; font-size:14px; font-weight:500; text-decoration:none; border-radius:var(--radius); white-space:nowrap; flex-shrink:0; transition:opacity .2s,transform .2s; }
+.btn-white:hover { opacity:.92; transform:translateY(-1px); }
+
+footer { background:#007a96; padding:28px 48px; }
+.footer-inner { max-width:var(--max); margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+footer p { font-size:13px; color:rgba(255,255,255,.75); }
+footer a { color:rgba(255,255,255,.9); text-decoration:none; transition:color .2s; }
+footer a:hover { color:var(--white); text-decoration:underline; }
+@media (max-width:600px) { .footer-inner { flex-direction:column; align-items:flex-start; gap:6px; } }
+
+/* RESPONSIVE */
+@media (max-width:1024px) {
+  .nav-inner { padding:0 28px; gap:28px; }
+  .hero-left { padding:60px 40px 60px 48px; }
+  .intro-strip, .classes-section, .info-strip, .ordinace-section, .cta-band, footer { padding-left:28px; padding-right:28px; }
+  .classes-grid { grid-template-columns:1fr; }
+  .info-strip-inner { grid-template-columns:1fr 1fr; gap:32px; }
+}
+@media (max-width:768px) {
+  .nav-links { display:none; }
+  .nav-inner { grid-template-columns:auto auto; }
+  .nav-flags { display:none; }
+  .page-hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-left { padding:48px 24px 56px; }
+  .hero-right { height:60vw; }
+  .intro-strip-inner { grid-template-columns:1fr; gap:28px; }
+  .info-strip-inner { grid-template-columns:1fr; }
+  .ordinace-inner { grid-template-columns:1fr; gap:40px; }
+  .ordinace-cards { grid-template-columns:1fr; }
+  .cta-band { flex-direction:column; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">eFYZiOTERAPEUT</a>
+    <ul class="nav-links">
+      <li><a href="o-nas.html">O nás</a></li>
+      <li class="nav-dropdown">
+        <a href="#">Služby</a>
+        <div class="dropdown-menu">
+          <a href="sluzby-fyzioterapie.html">Fyzioterapie</a>
+          <a href="sluzby-prevence.html">Prevence</a>
+          <a href="sluzby-sport.html">Sport</a>
+        </div>
+      </li>
+      <li><a href="skupinove-lekce.html" class="active">Skupinové lekce</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-flags">
+        <a href="#" class="active" title="Čeština">🇨🇿</a>
+        <a href="#" title="English">🇬🇧</a>
+      </div>
+      <a href="kontakt.html" class="btn-nav">Objednat se</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-left">
+    <div class="hero-text">
+      <span class="section-label">eF Klub · Praha 9</span>
+      <h1 class="hero-title">Skupinové <em>lekce</em></h1>
+      <p class="hero-sub">Malé kurzy s velkým dopadem — fyzio jóga a kinezioterapie pro všechny úrovně výkonnosti.</p>
+      <a href="kontakt.html" class="btn-primary">Přihlásit se</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="img-ph">Foto — skupinová lekce / studio</div>
+  </div>
+</section>
+
+<!-- INTRO DARK STRIP -->
+<section class="intro-strip">
+  <div class="intro-strip-inner">
+    <div>
+      <h2>Malé kurzy, <em>velký dopad</em></h2>
+    </div>
+    <div>
+      <p>eF KLUB je pro ty, co mají podobné cíle. Kurzy o malém počtu — aby se mohlo vyhovět potřebám každého individuálně. Můžete si zaplatit celý kurz (6 lekcí) nebo každou lekci zvlášť.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEKCE -->
+<section class="classes-section">
+  <div class="classes-inner">
+    <span class="section-label">Co nabízíme</span>
+    <h2>Naše lekce</h2>
+    <div class="classes-grid">
+
+      <div class="class-card">
+        <div class="class-img">Foto — fyzio jóga / lekce</div>
+        <div class="class-body">
+          <span class="class-price">300 Kč / lekce</span>
+          <div class="class-name">Fyzio jóga</div>
+          <div class="class-duration">45 minut · max. 6 osob</div>
+          <p class="class-desc">Jóga s prvky fyzioterapie a kinezioterapie. Podporuje obnovení pohybových vzorců, správné dýchání a uvědomění si sebe a svého těla. Každá lekce se zabývá dýcháním, ásanami a relaxací a zkoumá funkční pohybové vzorce, které začleňuje do aktivit každodenního života. Fyzio jóga může být skvělým doplňkem jakéhokoli sportu. Kurzy jsou otevřené pro různé úrovně výkonnosti od začátečníků po pokročilé.</p>
+          <p class="class-note">Cena platí při předplacení kurzovného (6 lekcí). Lekce lze hradit i jednotlivě.</p>
+        </div>
+      </div>
+
+      <div class="class-card">
+        <div class="class-img">Foto — kinezioterapie / cvičení</div>
+        <div class="class-body">
+          <span class="class-price">300 Kč / lekce</span>
+          <div class="class-name">Kinezioterapie</div>
+          <div class="class-duration">45 minut · max. 6 osob</div>
+          <p class="class-desc">Pohybová terapie zaměřená na obnovu funkčních stereotypů s využitím prvků specializovaných metod fyzioterapie. Cvičí se formou kurzu, pod přímým dohledem fyzioterapeuta — individuálně nebo v malé skupince. Kurzy jsou otevřené pro různé úrovně výkonnosti a zohledňují individuální potřeby a omezení účastníků.</p>
+          <p class="class-note">Cena platí při předplacení kurzovného (6 lekcí). Lekce lze hradit i jednotlivě.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<section class="info-strip">
+  <div class="info-strip-inner">
+    <div class="info-item">
+      <div class="info-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="info-label">Délka lekce</div>
+      <div class="info-title">45 minut</div>
+      <div class="info-text">Každá lekce trvá 45 minut. Kurz se skládá z 6 lekcí — lze platit celý kurz nebo každou lekci zvlášť.</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="info-label">Velikost skupiny</div>
+      <div class="info-title">Max. 6 osob</div>
+      <div class="info-text">Malý počet účastníků umožňuje individuální přístup a přizpůsobení lekce potřebám každého.</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </div>
+      <div class="info-label">Místo konání</div>
+      <div class="info-title">eF Klub</div>
+      <div class="info-text">Čerpadlová 1034/2b, Praha 9 — Vysočany. Vchod ze zadního ochozu budovy, za zásilkovými boxy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NAŠE ORDINACE -->
+<section class="ordinace-section">
+  <div class="ordinace-inner">
+    <div class="ordinace-photo">Foto — eF Klub / studio</div>
+    <div class="ordinace-content">
+      <div>
+        <span class="section-label">Kde nás najdete</span>
+        <div class="ordinace-title">Naše <em>ordinace</em></div>
+      </div>
+      <div class="ordinace-cards">
+        <div class="ordinace-card">
+          <span class="ordinace-card-tag">Fyzioterapie · ordinace</span>
+          <div class="ordinace-card-name">Chmelová</div>
+          <div class="ordinace-card-addr">Chmelová 2920/6<br>Praha 10 — Zahradní Město</div>
+        </div>
+        <div class="ordinace-card">
+          <span class="ordinace-card-tag">Skupinové lekce · fyzio jóga</span>
+          <div class="ordinace-card-name">eF Klub</div>
+          <div class="ordinace-card-addr">Čerpadlová 1034/2b<br>Praha 9 — Vysočany</div>
+          <div class="ordinace-card-note">Vchod ze zadního ochozu, za zásilkovými boxy</div>
+        </div>
+      </div>
+      <a class="arrow-link" href="kontakt.html">Kontakt &amp; mapy →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div>
+    <h2>Přidejte se k <em>eF KLUBU</em></h2>
+    <p>Přihlaste se na první lekci — zdarma nebo dle ceníku.</p>
+  </div>
+  <a class="btn-white" href="kontakt.html">Přihlásit se</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 eFYZiOTERAPEUT s.r.o.</p>
+    <p>Made by <a href="#">TukaStudio</a></p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+</script>
+</body>
+</html>
